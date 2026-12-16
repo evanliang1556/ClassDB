@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- ?v=2 busts both Cloudflare's edge cache (it keys on the full URL,
+         and the purple original was cached with max-age=14400) and Chrome's
+         separate favicon cache. Bump it if the icon changes again. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    <meta name="description" content="ClassDB — Verified study materials from your peers. Access high-quality notes and practice exams shared by verified university students." />
+    <title>ClassDB — Verified Study Materials</title>
+
+    <!-- Link previews (iMessage, Discord, Slack, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://classdb.org/" />
+    <meta property="og:title" content="ClassDB — Study smarter with verified materials" />
+    <meta property="og:description" content="Practice exams, lecture notes, and study guides shared by verified students. Free, no paywalls." />
+    <meta property="og:image" content="https://classdb.org/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ClassDB — Study smarter with verified materials" />
+    <meta name="twitter:description" content="Practice exams, lecture notes, and study guides shared by verified students. Free, no paywalls." />
+    <meta name="twitter:image" content="https://classdb.org/og-image.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

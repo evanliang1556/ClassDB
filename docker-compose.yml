@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Applied only on first boot, when the data directory is empty.
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    environment:
+      POSTGRES_DB: classdb
+      POSTGRES_USER: classdb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    restart: always
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    env_file:
+      - .env
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      - postgres
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Cloudflare Origin CA pair, root-owned on the host.
+      - /etc/ssl/classdb:/etc/ssl/classdb:ro
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  pgdata:
+  uploads:
