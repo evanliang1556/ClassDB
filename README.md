@@ -63,8 +63,6 @@ Open [localhost:5173](http://localhost:5173). Vite proxies `/api` requests to th
 | [`backend/`](backend/) | FastAPI routes and services for authentication, search, PDF storage, and moderation |
 | [`backend/schema.sql`](backend/schema.sql) | PostgreSQL schema and initial course data |
 | [`docker-compose.yml`](docker-compose.yml) | Deployment stack for PostgreSQL, FastAPI, and Nginx, with TLS certificates mounted from the host |
-| [`PRD-ClassDB-MVP.md`](PRD-ClassDB-MVP.md) | Original product requirements |
-| [`TechDesign-ClassDB-MVP.md`](TechDesign-ClassDB-MVP.md) | Original technical design |
 
 ## Checks
 
